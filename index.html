@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Funny App</title>
+<style>
+  body, html {
+    height: 100%;
+    margin: 0;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+  }
+  #loading {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-size: 24px;
+  }
+  #login-page {
+    display: none;
+    height: 100vh;
+    text-align: center;
+    padding-top: 100px;
+  }
+  #login-page input {
+    padding: 10px;
+    font-size: 16px;
+    margin: 10px 0;
+    width: 200px;
+  }
+  #login-page button {
+    padding: 10px 20px;
+    font-size: 16px;
+  }
+  #popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.85);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 24px;
+    z-index: 9999;
+    text-align: center;
+    padding: 20px;
+  }
+  #popup-overlay button {
+    margin-top: 20px;
+    padding: 10px 20px;
+    font-size: 18px;
+    cursor: not-allowed;
+    background: gray;
+    border: none;
+    color: #ccc;
+  }
+</style>
+</head>
+<body>
+
+<div id="loading">Loading app... Please wait</div>
+
+<div id="login-page">
+  <h2>Login</h2>
+  <input type="text" placeholder="Username" id="username" />
+  <br />
+  <input type="password" placeholder="Password" id="password" />
+  <br />
+  <button id="loginBtn">Login</button>
+</div>
+
+<div id="popup-overlay">
+  <div>
+    <p>This app cannot run on your phone.</p>
+    <button disabled>Close</button>
+  </div>
+</div>
+
+<script>
+  // Show loading for 3 seconds, then show login page
+  setTimeout(() => {
+    document.getElementById('loading').style.display = 'none';
+    document.getElementById('login-page').style.display = 'block';
+  }, 3000);
+
+  // When login button clicked, show popup
+  document.getElementById('loginBtn').addEventListener('click', () => {
+    document.getElementById('login-page').style.display = 'none';
+    document.getElementById('popup-overlay').style.display = 'flex';
+    document.body.style.overflow = 'hidden'; // disable scrolling
+  });
+</script>
+
+</body>
+</html>
